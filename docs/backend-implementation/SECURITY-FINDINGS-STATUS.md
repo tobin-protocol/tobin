@@ -16,7 +16,7 @@ Evidence labels: **Local** = unit tests and local scripts on this branch; **CI**
 | SEC-08 | Medium | **Fixed** for logging; **Outstanding** for monitoring and alerting | Structured JSON lines with request id, route label, status, duration, refusal codes, guard failures and internal errors; redaction of credentials, tokens, signatures, keys, invitation codes and emails | Local: redaction tests in both apps |
 | SEC-09 | Medium | **Accepted risk until P4 and P6** | One SQLite file and in-memory owner-tool state still require a single console replica | none |
 | SEC-10 | Low | **Outstanding** | Execution account mapping is not shown to the batch reviewer; separate-reviewer rule (BD-08) is P7 | none |
-| SEC-11 | Low | **Mitigated in hosted mode; Outstanding in code** | `/api/stellar/*` is refused by the hosted console; the unvalidated `account` in the signer-set Horizon URL is unchanged | Local: route-coverage test |
+| SEC-11 | Low | **Fixed** | The signer-set read refuses a value that is not a Stellar account before any network access, URL-encodes it and does not follow redirects; `/api/stellar/*` is also refused by the hosted console | Local: `signer-set.test.ts`, `signer-set-ops.test.ts`, route-coverage test |
 | SEC-12 | Low | **Mitigated in hosted mode** | `/api/stellar/validation` is refused by the hosted console | Local: route-coverage test |
 | SEC-13 | Low | **Outstanding** | A suspended member can still be reinstated by accepting an invitation | none |
 | SEC-14 | Low | **Outstanding** | Bodies are still read before the size check on the console; unbounded lists are P7 (pagination). The web proxy keeps its 8 KiB limit | none |

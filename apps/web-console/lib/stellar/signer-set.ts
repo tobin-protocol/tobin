@@ -9,6 +9,7 @@
 // fingerprint, authorizes it. Nothing here grants an institutional role or any Tobin permission. Everything fails closed.
 import { createHash } from 'node:crypto';
 import { Keypair, TransactionBuilder } from '@stellar/stellar-sdk';
+import { isStellarAccount } from '../registry/wallet-proof.ts';
 
 export type Network = 'testnet' | 'public';
 export type Level = 'low' | 'medium' | 'high';
@@ -144,9 +145,11 @@ export interface Fetcher { (url: string): Promise<{ ok: boolean; status: number;
  * are never accepted: the set always comes from the chain.
  */
 export async function readLiveSignerSet(o: { account: string; network: Network; horizon: string; fetcher: Fetcher; viaRpc: (account: string) => Promise<{ account_id: string; thresholds: string; signers: { key: string; weight: number }[] }> }): Promise<LiveSignerSet> {
+  // the account goes into a URL path: refuse anything that is not a Stellar account BEFORE any network access
+  if (!isStellarAccount(o.account)) return { ok: false, reason: 'not a valid Stellar account address' };
   let a: SignerSet; let b: SignerSet;
   try {
-    const r = await o.fetcher(`${o.horizon}/accounts/${o.account}`);
+    const r = await o.fetcher(`${o.horizon}/accounts/${encodeURIComponent(o.account)}`);
     if (!r.ok) return { ok: false, reason: `Horizon answered ${r.status}: the account data is unavailable` };
     a = signerSetFromHorizon((await r.json()) as Parameters<typeof signerSetFromHorizon>[0], o.network);
   } catch (e) { return { ok: false, reason: 'Horizon could not be read: ' + String((e as Error).message ?? e).slice(0, 120) }; }

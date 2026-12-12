@@ -6,6 +6,7 @@ import { log } from '../server/log.ts';
 import { randomBytes } from 'node:crypto';
 import type { ActingUser } from './identity.ts';
 import { Registry } from './service.ts';
+import { isStellarAccount } from './wallet-proof.ts';
 import { listingRows, workspaceOf } from './session-view.ts';
 import { RegistryError } from './types.ts';
 import type { Role } from './types.ts';
@@ -117,6 +118,7 @@ export async function handleRegistry(request: Request, deps: RegistryDeps): Prom
           if (b['network'] !== 'testnet') throw new RegistryError('INVALID', 'only testnet is enabled');
           if (typeof b['account'] !== 'string') throw new RegistryError('INVALID', 'account is required');
           r.requireSignerSetAdmin(user, orgId); // authorization BEFORE any network read: outsiders get the uniform 404, members 403
+          if (!isStellarAccount(b['account'])) throw new RegistryError('INVALID', 'not a valid Stellar account address');
           const { fetchLiveSignerSet } = await import('../stellar/live.ts');
           const live = await fetchLiveSignerSet(b['account'], 'testnet');
           if (!live.ok) return json(503, { error: 'CHAIN_UNAVAILABLE', message: live.reason });
