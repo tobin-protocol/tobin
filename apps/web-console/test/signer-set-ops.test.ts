@@ -50,6 +50,7 @@ test('access: only administrators record; outsiders see nothing; members can rea
   assert.equal((await w.bob.call('POST', `/api/registry/orgs/${w.org}/signer-sets`, { network: 'testnet', account: ACCOUNT })).status, 403, 'a member cannot trigger a recording');
   assert.equal((await w.ann.call('POST', `/api/registry/orgs/${w.org}/signer-sets`, { network: 'public', account: ACCOUNT })).status, 400, 'Mainnet is not enabled');
   assert.equal((await w.ann.call('POST', `/api/registry/orgs/${w.org}/signer-sets`, { network: 'testnet' })).status, 400);
+  const injected = await w.ann.call('POST', `/api/registry/orgs/${w.org}/signer-sets`, { network: 'testnet', account: `${ACCOUNT}/../../ledgers` }); assert.equal(injected.status, 400, 'rejected before any chain read'); assert.equal(injected.body['error'], 'INVALID');
   assert.equal((await w.ann.call('POST', `/api/registry/orgs/${w.org}/signer-sets`, { network: 'testnet', account: ACCOUNT, weights: [{ key: ACCOUNT, weight: 255 }] }, {}, false)).status, 403, 'request header required');
 });
 

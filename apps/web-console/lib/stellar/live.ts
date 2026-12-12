@@ -11,7 +11,7 @@ export async function fetchLiveSignerSet(account: string, network: Network = 'te
   const server = createServer();
   return readLiveSignerSet({
     account, network, horizon: HORIZON.testnet,
-    fetcher: (url) => fetch(url, { signal: AbortSignal.timeout(15000) }) as never,
+    fetcher: (url) => fetch(url, { signal: AbortSignal.timeout(15000), redirect: 'error' }) as never,
     viaRpc: async (a) => {
       const r = await server.getLedgerEntries(xdr.LedgerKey.account(new xdr.LedgerKeyAccount({ accountId: Keypair.fromPublicKey(a).xdrPublicKey() })));
       if (!r.entries?.[0]) throw new Error('the account does not exist');

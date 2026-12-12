@@ -130,3 +130,12 @@ test('MOCK chain: the set is returned only when Horizon and the RPC both answer 
   const bad = await read({ rpc: async () => ({ ...rpcBody(SET), thresholds: 'zz' }) }); assert.equal(bad.ok, false);
   assert.deepEqual(signerSetFromHorizon(horizonBody(SET), 'testnet'), signerSetFromRpc(rpcBody(SET), 'testnet'), 'both parsers produce the same canonical set');
 });
+
+test('live read: a value that is not a Stellar account never reaches the network (SEC-11)', async () => {
+  for (const account of ['', 'abc', '../ledgers', `${ACCOUNT}/../../ledgers`, `${ACCOUNT}?limit=1`, `${ACCOUNT}#x`, '%2e%2e%2fledgers']) {
+    let calls = 0;
+    const r = await readLiveSignerSet({ account, network: 'testnet', horizon: 'https://horizon.mock', fetcher: (async () => { calls++; throw new Error('no network'); }) as never, viaRpc: (async () => { calls++; throw new Error('no network'); }) as never });
+    assert.equal(r.ok, false, account);
+    assert.equal(calls, 0, `no read for ${account}`);
+  }
+});
