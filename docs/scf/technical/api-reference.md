@@ -3,7 +3,7 @@
 Status: technical document of the SCF Build Award (Open Track) submission package, 2026-11-09. Written from the route handlers, not generated; there is no OpenAPI file and the API is not a stable public interface. Our own recommended documentation.
 Evidence basis: `apps/web-console/lib/auth/http.ts`, `lib/registry/http.ts`, `lib/public/discover.ts`, `lib/server/{config,guards}.ts`, `app/api/**/route.ts`, `apps/web/lib/proxy-policy.ts`, `apps/web/app/api/**`, and the service rules in `lib/registry/service.ts`. Routes were read, not called.
 
-Related: [architecture.md](architecture.md), [technical-specification.md](technical-specification.md) (rules, limits, error meanings), [ui-and-console.md](ui-and-console.md). Existing generated-style pages: [HTTP routes](../../../apps/docs/content/docs/reference/http-routes.mdx), [SDK](../../../apps/docs/content/docs/reference/sdk.mdx), [netting engine](../../../apps/docs/content/docs/reference/engine.mdx), [errors](../../../apps/docs/content/docs/reference/errors.mdx).
+Related: [architecture.md](architecture.md), [technical-specification.md](technical-specification.md) (rules, limits, error meanings), [ui-and-console.md](ui-and-console.md). Existing generated-style pages: [HTTP routes](../../../apps/docs/content/docs/reference/http-routes.mdx), [SDK](../../../apps/docs/content/docs/reference/sdk/index.mdx), [netting engine](../../../apps/docs/content/docs/reference/engine.mdx), [errors](../../../apps/docs/content/docs/reference/errors.mdx).
 
 ## 1. Access classes
 
