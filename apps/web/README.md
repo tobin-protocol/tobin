@@ -46,7 +46,7 @@ Access is enforced on the server in `proxy.ts` (it asks the console who owns the
 
 | Route | Access | Notes |
 |---|---|---|
-| `/discover` | public | explorer; not yet wired to the console public API (see Known limits) |
+| `/discover` | public | explorer, wired to the console public API (`/api/public/v1`) through `lib/discover/client.ts`; only settlements read back from the network are published (see Known limits) |
 | `/sign-in` | public | email and password, or the Connect wallet window |
 | `/onboarding` | signed in, no organization | |
 | `/` | signed in | Overview: derived attention items |
@@ -104,5 +104,5 @@ axe-core is not a dependency: install it in a scratch folder and point `AXE_PATH
 - Cross-session pages read at most the newest sessions you have loaded (10 at first); they are slow for large organizations and say so. An aggregate endpoint would replace the hook in `components/data/useCrossSession.tsx` only.
 - The command panel lists up to the newest 300 loaded sessions and says when it is capped.
 - A calculation's author is not exposed by the API, so Reviews cannot show it.
-- The Discover page is an honest empty explorer: the console now serves a public read-only API (`/api/public/v1`), but this page is not wired to it in this tree.
+- The Discover page reads the console public read-only API (`/api/public/v1`) through `lib/discover/client.ts`. Only settlements read back from the network are published; the backend records no such read-back in this build, so settlements and asset use are empty and the related statistics are null (shown as "No data", never 0). Institutions appear only if they chose public visibility.
 - Light theme only, no theme switcher.
